@@ -1,4 +1,5 @@
 import streamlit as st
+from views.eksplorasi import tampilkan_eksplorasi
 
 from modules.matrix import (
     hitung_determinan,
@@ -422,3 +423,5 @@ def tampilkan_dekripsi():
             st.write("**Plaintext Akhir**")
 
             st.code(plaintext_akhir, language=None)
+
+    tampilkan_eksplorasi(matriks_kunci, matriks_invers)

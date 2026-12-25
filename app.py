@@ -20,8 +20,7 @@ with st.sidebar:
 
     menu = st.radio(
         "Menu Utama",
-        ["Dashboard", "Enkripsi", "Dekripsi",
-         "Pembelajaran", "Tentang"]
+        ["Dashboard", "Enkripsi", "Dekripsi", "Tentang"]
     )
 
     st.divider()
@@ -38,9 +37,6 @@ elif menu == "Enkripsi":
 
 elif menu == "Dekripsi":
     tampilkan_dekripsi()
-
-elif menu == "Pembelajaran":
-    st.title("Pembelajaran Aljabar Matriks")
 
 elif menu == "Tentang":
     st.title("Tentang MatrixCrypt")
