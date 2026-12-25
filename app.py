@@ -1,6 +1,7 @@
 import streamlit as st
 from views.dashboard import tampilkan_dashboard
 from views.encryption import tampilkan_enkripsi
+from views.decryption import tampilkan_dekripsi
 
 # Konfigurasi halaman website
 st.set_page_config(
@@ -36,7 +37,7 @@ elif menu == "Enkripsi":
     tampilkan_enkripsi()
 
 elif menu == "Dekripsi":
-    st.title("Dekripsi Pesan")
+    tampilkan_dekripsi()
 
 elif menu == "Pembelajaran":
     st.title("Pembelajaran Aljabar Matriks")

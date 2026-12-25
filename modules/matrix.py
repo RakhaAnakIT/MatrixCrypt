@@ -47,3 +47,59 @@ def modulo_vektor(vektor, modulus=26):
     baris2 = vektor[1][0] % modulus
 
     return [[baris1], [baris2]]
+
+# Mencari invers modular determinan
+def invers_modular(determinan, modulus=26):
+
+    for i in range(1, modulus):
+
+        if (determinan * i) % modulus == 1:
+            return i
+
+    return None
+
+# Membentuk adjugate matriks 2x2
+def adjugate_matriks(matriks):
+
+    a = matriks[0][0]
+    b = matriks[0][1]
+    c = matriks[1][0]
+    d = matriks[1][1]
+
+    adjugate = [
+        [d, -b],
+        [-c, a]
+    ]
+
+    return adjugate
+
+# Menghitung invers matriks modular 2x2
+def invers_matriks(matriks, modulus=26):
+
+    a = matriks[0][0]
+    b = matriks[0][1]
+    c = matriks[1][0]
+    d = matriks[1][1]
+
+    # Menghitung determinan
+    det = hitung_determinan(a, b, c, d)
+
+    # Mencari invers modular determinan
+    inv_det = invers_modular(det, modulus)
+
+    if inv_det is None:
+        return None
+
+    # Membentuk adjugate
+    adj = adjugate_matriks(matriks)
+
+    # Perkalian skalar dan modulo
+    hasil = [
+        [(inv_det * adj[0][0]) % modulus,
+         (inv_det * adj[0][1]) % modulus],
+
+        [(inv_det * adj[1][0]) % modulus,
+         (inv_det * adj[1][1]) % modulus]
+    ]
+
+    return hasil

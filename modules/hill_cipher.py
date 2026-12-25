@@ -54,3 +54,11 @@ def angka_ke_teks(hasil_modulo):
         hasil += huruf1 + huruf2
 
     return hasil
+
+# Menghapus satu karakter padding yaitu (X)
+def hapus_padding(pesan):
+
+    if pesan.endswith("X"):
+        return pesan[:-1]
+
+    return pesan
