@@ -1,70 +1,38 @@
+from base64 import b64encode
+from pathlib import Path
 import streamlit as st
 
-def tampilkan_dashboard():
-    st.title("Dashboard")
-    st.write("Selamat datang di MatrixCrypt!")
 
-    # Kartu informasi
-    kolom1, kolom2, kolom3 = st.columns(3)
-    
-    with kolom1:
-            st.metric("🔐 Algoritma", "Hill Cipher", border=True)
-    
-    with kolom2:
-            st.metric("▦ Matriks Kunci", "2 × 2", border=True)
-    
-    with kolom3:
-            st.metric("🔢 Modulus", "26", border=True)
-    
-    # Deskripsi aplikasi
-    st.divider()
-    
-    st.subheader("Tentang MatrixCrypt")
-    
-    st.write("""
-        MatrixCrypt merupakan aplikasi pembelajaran
-        kriptografi klasik menggunakan algoritma Hill Cipher
-        berbasis matriks 2 × 2.
-    
-        Aplikasi ini membantu pengguna memahami penerapan
-        Aljabar Matriks dalam proses enkripsi dan dekripsi
-        pesan teks.
-        """)
-    
-        # Membuat Fitur utama
-    st.subheader("Fitur Utama")
-    
+def buka_menu(nama):
+    # Tombol dashboard dan pilihan sidebar menggunakan nilai yang sama.
+    st.session_state.menu = nama
+
+
+def tampilkan_dashboard():
+    # Sisipkan gambar lokal agar banner bisa tampil tanpa internet.
+    aset = Path(__file__).parent.parent / "assets"
+    banner = (aset / "banner.html").read_text(encoding="utf-8")
+    gambar = b64encode((aset / "perisai.svg").read_bytes()).decode("ascii")
+    st.html(banner.replace("PERISAI", gambar))
+
+    # Tiga informasi utama algoritma.
+    metode, ukuran, modulus = st.columns(3)
+    metode.metric(":material/hub: Algoritma", "Hill Cipher", border=True)
+    ukuran.metric(":material/grid_view: Matriks kunci", "2 × 2", border=True)
+    modulus.metric(":material/functions: Modulus", "26", border=True)
+
+    st.subheader("Mulai simulasi")
     kiri, kanan = st.columns(2)
-    
-    with kiri:
-            with st.container(border=True):
-                st.subheader("🔒 Enkripsi")
-                st.write(
-                    "Mengubah pesan asli (Plaintext) "
-                    "menjadi pesan tersandi (Ciphertext)."
-                )
-    
-    with kanan:
-            with st.container(border=True):
-                st.subheader("🔓 Dekripsi")
-                st.write(
-                    "Mengembalikan pesan tersandi (Ciphertext) "
-                    "menjadi pesan asli (Plaintext)."
-                )
-    
-        # Materi Aljabar Matriks
-    st.subheader("📚 Materi Aljabar Matriks")
-    
-    materi1, materi2, materi3, materi4 = st.columns(4)
-    
-    with materi1:
-            st.info("Dasar Matriks")
-    
-    with materi2:
-            st.info("Determinan")
-    
-    with materi3:
-            st.info("OBE")
-    
-    with materi4:
-            st.info("SPL")
+    with kiri.container(border=True, key="kartu_enkripsi", height="stretch"):
+        st.subheader(":material/lock: Enkripsi")
+        st.write("Ubah pesan asli menjadi teks tersandi dan ikuti perhitungan setiap blok.")
+        st.button("Buka Enkripsi", icon=":material/arrow_forward:",
+                  on_click=buka_menu, args=("Enkripsi",), width="stretch")
+
+    with kanan.container(border=True, key="kartu_dekripsi", height="stretch"):
+        st.subheader(":material/lock_open: Dekripsi")
+        st.write("Kembalikan teks tersandi ke pesan asal menggunakan matriks kunci yang sama.")
+        st.button("Buka Dekripsi", icon=":material/arrow_forward:",
+                  on_click=buka_menu, args=("Dekripsi",), width="stretch")
+
+    st.caption("Dasar matriks dan determinan dibahas di kedua menu. Untuk OBE, SPL, dan eigen, buka Dekripsi → Eksplorasi Matematis.")

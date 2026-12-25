@@ -1,0 +1,128 @@
+/* 1. Palet warna bersama */
+:root {
+    --aksen: #47ecc0;
+    --biru: #78cbff;
+    --panel: #101d2c;
+    --garis: #263c50;
+    --redup: #a7bdcf;
+}
+
+/* 2. Ruang kerja dan menu */
+[data-testid="stAppViewContainer"] {
+    background: radial-gradient(ellipse at top right, #0c242e, transparent 56%), #080f17;
+}
+[data-testid="stMainBlockContainer"] {
+    max-width: 1180px;
+    padding: 4.75rem 3rem 3rem;
+}
+[data-testid="stSidebar"] {
+    background: #0c1724;
+    border-right: 1px solid var(--garis);
+}
+[data-testid="stSidebar"] [role="radiogroup"] { gap: 5px; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"] {
+    width: 100%;
+    padding: .7rem .8rem;
+    margin: 0;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover { background: #162a3b; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) {
+    background: #0e332f;
+    border-color: #206254;
+    color: var(--aksen);
+}
+[data-testid="stSidebar"] label:focus-within { outline: 2px solid var(--biru); }
+[data-testid="stCaptionContainer"] p { color: var(--redup); }
+[data-testid="stMarkdownContainer"] hr { margin: .55rem 0; border-color: var(--garis); }
+h1, h2, h3 { letter-spacing: -.035em; }
+[data-testid="stHeading"] [data-testid="stIconMaterial"],
+[data-testid="stMetric"] [data-testid="stIconMaterial"] { color: var(--aksen); }
+
+/* 3. Banner dashboard */
+.mc-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid #24505a;
+    border-radius: 20px;
+    background:
+        linear-gradient(90deg, #0e2030 15%, transparent 90%),
+        linear-gradient(#4bffe50a 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, #4bffe50a 1px, transparent 1px) 0 0 / 24px 24px,
+        radial-gradient(circle at 80% 50%, #104343, #0c1d2b 52%);
+}
+.mc-banner span { color: var(--aksen); }
+.mc-banner div > span { font: bold .75rem Consolas, monospace; letter-spacing: .16em; }
+.mc-banner h1 { margin: .3rem 0; font-size: clamp(2rem, 4.4vw, 3.6rem); padding: .35rem 0; line-height: 1.15; }
+.mc-banner p { margin: 0; color: #c3d5e1; max-width: 30rem; }
+.mc-banner img { width: 34%; max-width: 310px; flex-shrink: 0; }
+
+/* 4. Kartu, formulir, dan hasil */
+[data-testid="stMetric"], [data-testid="stExpander"] details,
+[data-testid="stVerticalBlockBorderWrapper"][data-border="true"],
+.st-key-kartu_enkripsi, .st-key-kartu_dekripsi {
+    border: 1px solid var(--garis);
+    border-radius: 15px;
+    background: var(--panel);
+}
+[data-testid="stMetric"] { padding: 0 1.25rem; }
+[data-testid="stMetricValue"] { font-size: 1.7rem; font-weight: 650; }
+.st-key-kartu_enkripsi, .st-key-kartu_dekripsi { padding: 1.25rem; }
+/* Dorong tombol ke bawah meskipun jumlah baris deskripsi berbeda. */
+:is(.st-key-kartu_enkripsi, .st-key-kartu_dekripsi) .stElementContainer:has(.stButton) {
+    margin-top: auto;
+}
+:is(.st-key-kartu_enkripsi, .st-key-kartu_dekripsi) .stButton button {
+    background: #0c1724;
+    border-color: #3a5065;
+    color: #f1f5f9;
+    box-shadow: none;
+}
+:is(.st-key-kartu_enkripsi, .st-key-kartu_dekripsi) button [data-testid="stIconMaterial"] {
+    color: inherit;
+}
+@media (hover: hover) {
+    :is(.st-key-kartu_enkripsi, .st-key-kartu_dekripsi) .stButton button:hover {
+        background: var(--aksen);
+        border-color: var(--aksen);
+        color: #04251f;
+    }
+}
+:is(.st-key-kartu_enkripsi, .st-key-kartu_dekripsi) .stButton button:active {
+    background: #25c99d;
+    border-color: #25c99d;
+    color: #04251f;
+    transition: none;
+}
+[data-testid="stTextArea"] textarea:disabled { -webkit-text-fill-color: var(--aksen); opacity: 1; }
+[data-testid="stNumberInput"] input, [data-testid="stTextArea"] textarea {
+    font-family: Consolas, monospace;
+}
+
+/* 5. Tombol */
+.stButton button, .stLinkButton a {
+    min-height: 2.85rem;
+    border-radius: 10px;
+    transition: background-color .18s, border-color .18s;
+}
+.stButton button[kind="primary"]:not(:disabled) {
+    background: var(--aksen);
+    border-color: var(--aksen);
+    color: #04251f;
+}
+.stButton button[kind="primary"]:not(:disabled):hover { background: #87fbd8; }
+.stButton button:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
+.stButton button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* 6. Layar kecil */
+@media (max-width: 760px) {
+    [data-testid="stMainBlockContainer"] { padding: 4.5rem 1rem 2rem; }
+    .mc-banner { padding: 1.25rem; }
+    .mc-banner img { display: none; }
+    [data-testid="stMain"] h1 { font-size: 2rem; }
+    [data-testid="stLatex"] { overflow-x: auto; }
+}

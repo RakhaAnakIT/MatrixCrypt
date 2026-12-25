@@ -155,7 +155,7 @@ def tampilkan_enkripsi():
             "🔒 Proses Enkripsi",
             type="primary",
             width="stretch",
-            disabled = not valid
+            disabled=not valid
         )
 
     with tombol2:
@@ -165,12 +165,12 @@ def tampilkan_enkripsi():
             on_click=reset_enkripsi
         )
 
-            # Hasil enkripsi
+    # Hasil enkripsi
     st.divider()
 
     st.subheader("📄 Hasil Enkripsi")
 
-        # Menyiapkan tempat penyimpanan ciphertext
+    # Menyiapkan tempat penyimpanan ciphertext
     if "hasil_enkripsi" not in st.session_state:
         st.session_state.hasil_enkripsi = ""
 
@@ -197,7 +197,7 @@ def tampilkan_enkripsi():
         disabled=True
     )
 
-        # Detail perhitungan
+    # Detail perhitungan
     with st.expander("🧮 Detail Perhitungan Matematika"):
         st.write("Matriks kunci yang digunakan:")
 

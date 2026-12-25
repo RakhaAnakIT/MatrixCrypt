@@ -47,7 +47,7 @@ def tampilkan_dekripsi():
 
     kiri, kanan = st.columns([2, 1])
 
-        # Kolom input ciphertext
+    # Kolom input ciphertext
     with kiri:
         with st.container(border=True):
             st.subheader("📝 Pesan Tersandi")
@@ -210,10 +210,11 @@ def tampilkan_dekripsi():
 
     st.subheader("📄 Hasil Dekripsi")
 
-    if "hasil_dekripsi" not in st.session_state:
+    # Saat halaman dibuka kembali, input bisa kosong sementara hasil lama masih tersimpan.
+    if not pesan_bersih or "hasil_dekripsi" not in st.session_state:
         st.session_state.hasil_dekripsi = ""
 
-        # Proses dekripsi
+    # Proses dekripsi
     if proses:
 
         if not pesan_bersih:
@@ -230,9 +231,9 @@ def tampilkan_dekripsi():
 
             st.session_state.hasil_dekripsi = plaintext
 
-            st.success("Pesan berhasil didekripsi!")
+            st.success("Dekripsi selesai. Pastikan kunci sama dengan saat enkripsi.")
 
-        # Mengambil hasil dekripsi awal
+    # Mengambil hasil dekripsi awal
     hasil_awal = st.session_state.hasil_dekripsi
 
     # Nilai awal sebelum penghapusan padding
